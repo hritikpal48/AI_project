@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Chatbot</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #f4f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-size: 2.2em;
+            letter-spacing: -0.5px;
+        }
+
+        #chat {
+            white-space: pre-wrap;
+            margin-top: 1.5rem;
+            border: 1px solid #e0e6ed;
+            border-radius: 12px;
+            padding: 1.5rem;
+            min-height: 250px;
+            max-height: 400px; /* Added max-height for better scroll management */
+            overflow-y: auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            color: #444;
+        }
+
+        #userInput {
+            padding: 0.8rem 1rem;
+            margin-top: 1.5rem;
+            width: 100%;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #userInput:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            margin-top: 1rem;
+            width: 100%;
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+
+</head>
+<body>
+    <h1>Hello! Ask about today's menu:</h1>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Ask me: What's on the dinner menu?"/>
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            const userInputElement = document.getElementById("userInput");
+            const input = userInputElement.value;
+            if (!input.trim()) return;
+
+            const chatDiv = document.getElementById("chat");
+            chatDiv.innerText += `🙋‍♂️You: ${input}\n`;
+
+            try {
+                const res = await fetch("/api/chat" , {
+                    method : "POST",
+                    headers : {"Content-Type" : "application/json"},
+                    body : JSON.stringify({ input })
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.output || `Server responded with status ${res.status}`);
+                }
+
+                const data = await res.json();
+                chatDiv.innerText += `🤖Bot: ${data.output}\n\n`;
+            } catch (error) {
+                console.error("Error sending message to server:", error);
+                chatDiv.innerText += `🤖Bot: ${error.message || "Error getting response. Please try again!"}\n\n`;
+            }
+
+            userInputElement.value = "";
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>

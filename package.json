@@ -1,0 +1,30 @@
+{
+  "name": "smart-restaurant-ai-assistant",
+  "version": "1.0.0",
+  "description": "An AI-powered chatbot for restaurant menu inquiries.",
+  "main": "server.js",
+  "type": "module",  
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "AI",
+    "chatbot",
+    "restaurant",
+    "langchain",
+    "gemini",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/community": "^0.0.55",
+    "@langchain/core": "^0.1.66",
+    "@langchain/google-genai": "^0.0.12",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "langchain": "^0.1.37",
+    "zod": "^3.23.8"
+  }
+}
